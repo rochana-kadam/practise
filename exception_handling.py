@@ -43,3 +43,19 @@
 # except FileNotFoundError:
 #     print("file not found")
 
+#* Accept marks from the user. If the marks are less than 0 or greater than 100, raise an exception using 
+#* raise. Otherwise, display whether the student has passed or failed (passing marks: 40).
+
+try:
+    marks=int(input("enter marks"))
+    if marks <0 or marks >100:
+        raise ValueError("marks should be greater than zero and less than 100")
+
+except ValueError as e:
+    print(e)
+
+else:
+    if marks>=40:
+        print("passed")
+    else:
+        print("failed")
