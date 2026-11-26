@@ -58,21 +58,38 @@
 #* Create two threads to print the multiplication tables of 5 and 7 respectively. 
 #* Use sleep() to introduce a delay of 1 second between each multiplication.
 
-import threading
-import time
+# import threading
+# import time
 
-def task1():
-    for i in range(1,11):
-        print(f"5 * {i} = {5*i}")
-        time.sleep(1)
+# def task1():
+#     for i in range(1,11):
+#         print(f"5 * {i} = {5*i}")
+#         time.sleep(1)
 
-def task2():
-    for i in range(1,11):
-        print(f"7 * {i} = {7*i}")
-        time.sleep(1)
+# def task2():
+#     for i in range(1,11):
+#         print(f"7 * {i} = {7*i}")
+#         time.sleep(1)
 
-t1=threading.Thread(target=task1)
-t2=threading.Thread(target=task2)
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
 
-t1.start()
-t2.start()
+# t1.start()
+# t2.start()
+
+#* Create a thread that prints numbers from 10 down to 1, pausing for 1 second after each number using 
+#* sleep(). Once the thread finishes, print “Time’s up!” from the main thread using join().
+
+# import threading
+# import time
+
+# def countdown_timer():
+#     for i in range(10,0,-1):
+#         print(i)
+#         time.sleep(1)
+
+# t1=threading.Thread(target=countdown_timer)
+# t1.start()
+
+# t1.join()
+# print("time's up!")
