@@ -68,7 +68,53 @@
 #* Create a lambda function to calculate the square of a number.
 #* Accept a number from the user and display its square.
 
-square=lambda a:a**2
+# square=lambda a:a**2
 
-num=int(input("enter number: "))
-print(square(num))
+# num=int(input("enter number: "))
+# print(square(num))
+
+#* Write a program that:
+#* • Generates a random number between 1 and 100.
+#* • Finds its square root using the math module.
+
+# import random
+# import math
+
+# num=random.randint(1,100)
+# print(num)
+# print(f"{math.sqrt(num):.2f}")
+
+#* calculate_salary(basic_salary, bonus=2000)
+#* The function should calculate and display:
+#* Total Salary = Basic Salary + Bonus
+#* Demonstrate the use of:
+#* • Positional Arguments
+#* • Keyword Arguments
+#* • Default Arguments
+
+# def calculate_salary(basic_salary, bonus=2000):
+#     total_sal=basic_salary+bonus
+#     return total_sal
+
+# print("positional argument total salary: ",calculate_salary(29000,3000))
+# print("keyword argument total salary: ",calculate_salary(bonus=3000, basic_salary=29000))
+# print("positional argument total salary: ",calculate_salary(29000))
+
+#* numbers = [1,2,3,4,5,6,7,8,9,10]
+#* Perform the following operations:
+#* 1. Use map() to generate squares of all numbers.
+#* 2. Use filter() to extract even numbers.
+#* 3. Use reduce() to calculate the sum of all numbers.
+
+# from functools import reduce
+# numbers = [1,2,3,4,5,6,7,8,9,10]
+
+# square=map(lambda a:a**2, numbers)
+# print(list(square))
+
+# even_no=filter(lambda a:a%2==0,numbers)
+# print(list(even_no))
+
+# Sum=reduce(lambda a,b: a+b, numbers)
+# print(Sum)
+
