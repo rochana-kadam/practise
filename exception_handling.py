@@ -23,11 +23,23 @@
 #* Create a list of 10 integers. Accept an index from the user and display the element at that index. 
 #* Handle invalid indexes using try and except.
 
-numbers=[1,2,3,4,5,6,7,8,9,10]
-try:
-    index=int(input("enter index: "))
-    print(numbers[index])
-except IndexError:
-    print("invalid index")
-except ValueError:
-    print("invalid input")
+# numbers=[1,2,3,4,5,6,7,8,9,10]
+# try:
+#     index=int(input("enter index: "))
+#     print(numbers[index])
+# except IndexError:
+#     print("invalid index")
+# except ValueError:
+#     print("invalid input")
+
+#* Write a Python program to accept a filename from the user and display its contents. 
+#* If the file does not exist, handle the exception and display an appropriate message.
+
+# filename=input("enter filename: ")
+# try:
+#     with open(filename,'r') as f:
+#         content=f.read()
+#         print(content)
+# except FileNotFoundError:
+#     print("file not found")
+
