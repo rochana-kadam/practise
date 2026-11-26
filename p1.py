@@ -172,10 +172,19 @@
 #* Create a generator function named even_numbers() that generates even numbers between 1 and 20.
 #* Display the generated numbers.
 
-def even_numbers():
-    for i in range(1,21):
-        if i%2==0:
-            yield i
+# def even_numbers():
+#     for i in range(1,21):
+#         if i%2==0:
+#             yield i
 
-for i in even_numbers():
+# for i in even_numbers():
+#     print(i, end=" ")
+
+#* Create a generator function named square_generator() that generates squares of numbers from 1 to 10.
+
+def square_generator():
+    for i in range (1,101):
+        yield i**2
+
+for i in square_generator():
     print(i, end=" ")
