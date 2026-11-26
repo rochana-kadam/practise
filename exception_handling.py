@@ -81,14 +81,29 @@
 #* Write a program that accepts two numbers and divides them. Handle division by zero using except and 
 #* display “Program execution completed” using finally, regardless of whether an exception occurs.
 
-try:
-    n1=int(input("enter number 1: "))
-    n2=int(input("enter number 2: "))
-    result=n1/n2
-    print(result)
+# try:
+#     n1=int(input("enter number 1: "))
+#     n2=int(input("enter number 2: "))
+#     result=n1/n2
+#     print(result)
 
-except ZeroDivisionError as e:
-    print(e)
+# except ZeroDivisionError as e:
+#     print(e)
 
-finally:
-    print("execution completed")
+# finally:
+#     print("execution completed")
+
+#* Accept a password from the user. Raise an exception if its length is less than 8 characters. 
+#* Handle the exception and display an appropriate message.
+
+# try: 
+#     password=input("enter password: ")
+#     if len(password)<8:
+#         raise ValueError("password should be more than 8 chracters")
+
+# except ValueError as e:
+#     print(e)
+
+# else:
+#     print("correct")
+
