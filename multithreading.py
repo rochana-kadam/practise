@@ -98,28 +98,55 @@
 #* five students. Use sleep() to introduce a delay between printing each item and join() to wait for both 
 #* threads.
 
-import threading
-import time
+# import threading
+# import time
 
-def task1():
-    students=['Tom','Raj','Jerry','Tina','Mina']
-    for student in students:
-        print(f"{student}: ",end=" ")
-        time.sleep(1)
+# def task1():
+#     students=['Tom','Raj','Jerry','Tina','Mina']
+#     for student in students:
+#         print(f"{student}: ",end=" ")
+#         time.sleep(1)
 
-def task2():
-    marks=[85,93,67,55,78]
-    for mark in marks:
-        print(f"{mark}")
-        time.sleep(1)
+# def task2():
+#     marks=[85,93,67,55,78]
+#     for mark in marks:
+#         print(f"{mark}")
+#         time.sleep(1)
 
-t1=threading.Thread(target=task1)
-t2=threading.Thread(target=task2)
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
 
-t1.start()
-t2.start()
+# t1.start()
+# t2.start()
 
-t1.join()
-t2.join()
+# t1.join()
+# t2.join()
 
-print("students marks displayed")
+# print("students marks displayed")
+
+#* Create two threads, each printing a different message five times. Use join() on the first thread before 
+#* starting the second thread so that the second thread begins only after the first thread finishes.
+
+# import threading
+# import time
+
+# def task1():
+#     for i in range(5):
+#         print("thread 1 running")
+#         time.sleep(1)
+
+# def task2():
+#     for i in range(5):
+#         print("thread 2 running")
+#         time.sleep(1)
+
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
+
+# t1.start()
+# t1.join()
+
+# t2.start()
+# t2.join()
+
+# print("all threads executed")
