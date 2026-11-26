@@ -46,16 +46,34 @@
 #* Accept marks from the user. If the marks are less than 0 or greater than 100, raise an exception using 
 #* raise. Otherwise, display whether the student has passed or failed (passing marks: 40).
 
+# try:
+#     marks=int(input("enter marks"))
+#     if marks <0 or marks >100:
+#         raise ValueError("marks should be greater than zero and less than 100")
+
+# except ValueError as e:
+#     print(e)
+
+# else:
+#     if marks>=40:
+#         print("passed")
+#     else:
+#         print("failed")
+
+#* Create a simple banking program that accepts account balance and withdrawal amount. 
+#* Raise an exception if the withdrawal amount is greater than the balance or is less than or equal to 
+#* zero.
+#* Handle the exception appropriately.
+
 try:
-    marks=int(input("enter marks"))
-    if marks <0 or marks >100:
-        raise ValueError("marks should be greater than zero and less than 100")
+    balance=int(input("enter account balance: "))
+    withdrawal_amt=int(input("enter withdrawal amount: "))
+
+    if withdrawal_amt>balance or withdrawal_amt<=0:
+        raise ValueError("withdrawal anount should be smaller than balance, greater than zero")
 
 except ValueError as e:
     print(e)
 
 else:
-    if marks>=40:
-        print("passed")
-    else:
-        print("failed")
+    print("withdrawal successful")
