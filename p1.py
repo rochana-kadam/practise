@@ -23,22 +23,44 @@
 #* Write a function that accepts any number of numeric arguments and returns the mode (most frequently 
 #* occurring value). If multiple modes exist, return any one of them.
 
-def most_freq(*args):
-    dict={}
-    for i in args:
-        if i in dict:
-            dict[i]+=1
-        else:
-            dict[i]=1
+# def most_freq(*args):
+#     dict={}
+#     for i in args:
+#         if i in dict:
+#             dict[i]+=1
+#         else:
+#             dict[i]=1
 
-    freq=0
-    val=0
-    for i, key in dict.items():
-        if key>freq:
-            val=i
-            freq=key
+#     freq=0
+#     val=0
+#     for i, key in dict.items():
+#         if key>freq:
+#             val=i
+#             freq=key
 
-    return val
+#     return val
 
-result=most_freq(10,10,10,10,2,2,10,3,9,10,9,2,2)
-print(result)
+# result=most_freq(10,10,10,10,2,2,10,3,9,10,9,2,2)
+# print(result)
+
+#* Write a function analyze_numbers() that accepts a list of numbers and displays:
+#* 1. Maximum value
+#* 2. Minimum value
+#* 3. Sum of all values
+#* 4. Average value
+#* Use Python built-in functions.
+
+def anlyze_numbers(nums):
+    maximum=max(nums)
+    minimum=min(nums)
+    Sum=sum(nums)
+    average=sum(nums)//len(nums)
+
+    return maximum, minimum, Sum, average
+
+numbers=[10, 20, 30, 40]
+Maximum, Minimum, Sum_of_all_values, Average= anlyze_numbers(numbers)
+print(f"Maximum: {Maximum}")
+print(f"Minimum: {Minimum}")
+print(f"Sum_of_all_values: {Sum_of_all_values}")
+print(f"Average: {Average}")
