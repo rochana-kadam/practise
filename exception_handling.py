@@ -13,9 +13,21 @@
 #* Write a program that accepts an integer from the user and prints its square. 
 #* Handle invalid input using exception handling so the program doesn't crash.
 
+# try:
+#     no=int(input("enter number: "))
+#     square=no**2
+#     print(f"square of {no} = {square}")
+# except ValueError:
+#     print("invalid input")
+
+#* Create a list of 10 integers. Accept an index from the user and display the element at that index. 
+#* Handle invalid indexes using try and except.
+
+numbers=[1,2,3,4,5,6,7,8,9,10]
 try:
-    no=int(input("enter number: "))
-    square=no**2
-    print(f"square of {no} = {square}")
+    index=int(input("enter index: "))
+    print(numbers[index])
+except IndexError:
+    print("invalid index")
 except ValueError:
     print("invalid input")
