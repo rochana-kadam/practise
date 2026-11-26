@@ -148,13 +148,34 @@
 #* today's date.
 #* Use the datetime module.
 
-import datetime
+# import datetime
 
-# print(datetime.date.today())
-def next_7_days():
-    today=datetime.date.today()
-    for i in range (7):
-        yield today+datetime.timedelta(days=i)
+# # print(datetime.date.today())
+# def next_7_days():
+#     today=datetime.date.today()
+#     for i in range (7):
+#         yield today+datetime.timedelta(days=i)
 
-for date in next_7_days():
-    print(date)
+# for date in next_7_days():
+#     print(date)
+
+#* Create a generator function named generate_numbers() that generates numbers from 1 to 10.
+#* Display all numbers using a for loop.
+
+# def generate_numbers():
+#     for i in  range(1,11):
+#         yield i
+
+# for no in generate_numbers():
+#     print(no, end=" ")
+
+#* Create a generator function named even_numbers() that generates even numbers between 1 and 20.
+#* Display the generated numbers.
+
+def even_numbers():
+    for i in range(1,21):
+        if i%2==0:
+            yield i
+
+for i in even_numbers():
+    print(i, end=" ")
