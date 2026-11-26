@@ -125,21 +125,36 @@
 #* Apply this decorator to a function that calculates the factorial of a number.
 
 
-def execution_time(func):
-    def wrapper(a):
-        print("before function execution")
-        result=func(a)
-        print(result)
-        print("after function excution")
+# def execution_time(func):
+#     def wrapper(a):
+#         print("before function execution")
+#         result=func(a)
+#         print(result)
+#         print("after function excution")
 
-        # return result
-    return wrapper
+#         # return result
+#     return wrapper
 
-@execution_time
-def factorial(num):
-    fact=1
-    for i in range(1,num+1):
-        fact=fact*i
-    return fact
-# print(factorial(5))
-factorial(5)
+# @execution_time
+# def factorial(num):
+#     fact=1
+#     for i in range(1,num+1):
+#         fact=fact*i
+#     return fact
+# # print(factorial(5))
+# factorial(5)
+
+#* Create a generator function that generates dates for the next 7 days starting from
+#* today's date.
+#* Use the datetime module.
+
+import datetime
+
+# print(datetime.date.today())
+def next_7_days():
+    today=datetime.date.today()
+    for i in range (7):
+        yield today+datetime.timedelta(days=i)
+
+for date in next_7_days():
+    print(date)
