@@ -50,17 +50,25 @@
 #* 4. Average value
 #* Use Python built-in functions.
 
-def anlyze_numbers(nums):
-    maximum=max(nums)
-    minimum=min(nums)
-    Sum=sum(nums)
-    average=sum(nums)//len(nums)
+# def anlyze_numbers(nums):
+#     maximum=max(nums)
+#     minimum=min(nums)
+#     Sum=sum(nums)
+#     average=sum(nums)//len(nums)
 
-    return maximum, minimum, Sum, average
+#     return maximum, minimum, Sum, average
 
-numbers=[10, 20, 30, 40]
-Maximum, Minimum, Sum_of_all_values, Average= anlyze_numbers(numbers)
-print(f"Maximum: {Maximum}")
-print(f"Minimum: {Minimum}")
-print(f"Sum_of_all_values: {Sum_of_all_values}")
-print(f"Average: {Average}")
+# numbers=[10, 20, 30, 40]
+# Maximum, Minimum, Sum_of_all_values, Average= anlyze_numbers(numbers)
+# print(f"Maximum: {Maximum}")
+# print(f"Minimum: {Minimum}")
+# print(f"Sum_of_all_values: {Sum_of_all_values}")
+# print(f"Average: {Average}")
+
+#* Create a lambda function to calculate the square of a number.
+#* Accept a number from the user and display its square.
+
+square=lambda a:a**2
+
+num=int(input("enter number: "))
+print(square(num))
