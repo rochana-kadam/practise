@@ -65,15 +65,30 @@
 #* zero.
 #* Handle the exception appropriately.
 
+# try:
+#     balance=int(input("enter account balance: "))
+#     withdrawal_amt=int(input("enter withdrawal amount: "))
+
+#     if withdrawal_amt>balance or withdrawal_amt<=0:
+#         raise ValueError("withdrawal anount should be smaller than balance, greater than zero")
+
+# except ValueError as e:
+#     print(e)
+
+# else:
+#     print("withdrawal successful")
+
+#* Write a program that accepts two numbers and divides them. Handle division by zero using except and 
+#* display “Program execution completed” using finally, regardless of whether an exception occurs.
+
 try:
-    balance=int(input("enter account balance: "))
-    withdrawal_amt=int(input("enter withdrawal amount: "))
+    n1=int(input("enter number 1: "))
+    n2=int(input("enter number 2: "))
+    result=n1/n2
+    print(result)
 
-    if withdrawal_amt>balance or withdrawal_amt<=0:
-        raise ValueError("withdrawal anount should be smaller than balance, greater than zero")
-
-except ValueError as e:
+except ZeroDivisionError as e:
     print(e)
 
-else:
-    print("withdrawal successful")
+finally:
+    print("execution completed")
