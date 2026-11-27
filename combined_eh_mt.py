@@ -100,3 +100,29 @@
 
 #     print("booking process completed")
 
+#* Create three threads representing three tasks: “Downloading File”, “Processing Data”, and 
+#* “Saving Results”. Each thread should display its task name, wait for 2 seconds using sleep(), 
+#* and then display task completion. Use join() to make the main program wait until all tasks are 
+#* complete.
+
+import threading
+import time
+
+def task(name):
+    print(f"{name} started")
+    time.sleep(2)
+    print(f"{name} completion")
+
+t1=threading.Thread(target=task, args=("Downloading File",))
+t2=threading.Thread(target=task, args=("Processing Data",))
+t3=threading.Thread(target=task, args=("Saving Results",))
+
+t1.start()
+t2.start()
+t3.start()
+
+t1.join()
+t2.join()
+t3.join()
+
+print("all tasks executed")
