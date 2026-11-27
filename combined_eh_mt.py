@@ -37,38 +37,66 @@
 #* Create two threads to calculate the sum of numbers in two different ranges. 
 #* Accept the ranges from the user and handle invalid input using try and except.
 
-import threading
-import time
+# import threading
+# import time
 
-try:
-    s1=int(input("enter starting number for range 1:  "))
-    e1=int(input("enter ending number for range 1:  "))
+# try:
+#     s1=int(input("enter starting number for range 1:  "))
+#     e1=int(input("enter ending number for range 1:  "))
 
-    s2=int(input("enter starting number for range 2:  "))
-    e2=int(input("enter ending number for range 2:  "))
+#     s2=int(input("enter starting number for range 2:  "))
+#     e2=int(input("enter ending number for range 2:  "))
 
-    if s1>e1 or s2>e2:
-        raise ValueError("starting range number cannot be greater than ending range number")
+#     if s1>e1 or s2>e2:
+#         raise ValueError("starting range number cannot be greater than ending range number")
 
-except ValueError as e:
-    print(e)
+# except ValueError as e:
+#     print(e)
 
-else:
-    def task1(st1,en1):
-        result=0
-        for i in range(st1,en1+1):
-            result+=i
+# else:
+#     def task1(st1,en1):
+#         result=0
+#         for i in range(st1,en1+1):
+#             result+=i
 
-        print(f"sum of numbers from {st1} to {en1}= {result}")
+#         print(f"sum of numbers from {st1} to {en1}= {result}")
 
-    t1=threading.Thread(target=task1, args=(s1,e1))
-    t2=threading.Thread(target=task1, args=(s2,e2))
+#     t1=threading.Thread(target=task1, args=(s1,e1))
+#     t2=threading.Thread(target=task1, args=(s2,e2))
 
-    t1.start()
-    t2.start()
+#     t1.start()
+#     t2.start()
 
-    t1.join()
-    t2.join()
+#     t1.join()
+#     t2.join()
 
-    print("program execution completed")
-    
+#     print("program execution completed")
+
+#* Create a thread that simulates booking a ticket. Accept the number of tickets requested from the user.
+#* Raise an exception if the number requested is less than 1 or greater than 5. Use sleep() to simulate 
+#* processing and join() to wait for the booking thread to finish.
+
+# import threading
+# import time
+
+# try:
+#     no_of_tickets=int(input("enter number of tickets: "))
+#     if no_of_tickets<1 or no_of_tickets>5:
+#         raise ValueError ("number of tickets should be greater than 5 or less than 1")
+
+# except ValueError as e:
+#     print(e)
+
+# else:
+#     def booking(num):
+#         print("booking in progress....")
+#         time.sleep(3)
+#         print(f"{num} tickets booked successfully")
+
+#     t1=threading.Thread(target=booking, args=(no_of_tickets,))
+#     t1.start()
+
+#     t1.join()
+
+#     print("booking process completed")
+
