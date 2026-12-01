@@ -428,31 +428,263 @@
 
 # ! Multilevel Inheritance
 
-class Person:
-    def __init__(self,name,age):
-        self.name=name
-        self.age=age
+# class Person:
+#     def __init__(self,name,age):
+#         self.name=name
+#         self.age=age
 
-class Employee(Person):
-    def __init__(self, name, age,employee_id,salary):
-        super().__init__(name, age)
-        self.employee_id=employee_id
-        self.salary=salary
+# class Employee(Person):
+#     def __init__(self, name, age,employee_id,salary):
+#         super().__init__(name, age)
+#         self.employee_id=employee_id
+#         self.salary=salary
 
-class Manager(Employee):
-    def __init__(self, name, age, employee_id, salary,department,bonus):
-        super().__init__(name, age, employee_id, salary)
-        self.department=department
-        self.bonus=bonus
+# class Manager(Employee):
+#     def __init__(self, name, age, employee_id, salary,department,bonus):
+#         super().__init__(name, age, employee_id, salary)
+#         self.department=department
+#         self.bonus=bonus
 
-    def display_details(self):
-        print("Name:", self.name)
-        print("Age:", self.age)
-        print("Employee ID:", self.employee_id)
-        print("Salary:", self.salary)
-        print("Department:", self.department)
-        print("Bonus:", self.bonus)
-        print("Total Salary: ",self.salary+self.bonus)
+#     def display_details(self):
+#         print("Name:", self.name)
+#         print("Age:", self.age)
+#         print("Employee ID:", self.employee_id)
+#         print("Salary:", self.salary)
+#         print("Department:", self.department)
+#         print("Bonus:", self.bonus)
+#         print("Total Salary: ",self.salary+self.bonus)
 
-m1=Manager("Priya",28,101,50000,"IT",10000)
-m1.display_details()
+# m1=Manager("Priya",28,101,50000,"IT",10000)
+# m1.display_details()
+
+
+#! Exception Handling
+
+#* Write a Python program that accepts two numbers from the user and performs division. 
+#* Handle the exception that occurs when the user tries to divide a number by zero using try and except
+
+# n1=int(input("enter number 1: "))
+# n2=int(input("enter number 2: "))
+
+# try:
+#     result=n1/n2
+# except ZeroDivisionError as e:
+#     print(e)
+# else:
+#     print(f"{n1}/{n2}={result}")
+
+#* Write a program that accepts an integer from the user and prints its square. 
+#* Handle invalid input using exception handling so the program doesn't crash.
+
+# try:
+#     num=int(input("enter number: "))
+# except ValueError as e:
+#     print(e)
+# else:
+#     print(f"square of {num}: ",num**2)
+
+
+#* Create a list of 10 integers. Accept an index from the user and display the element at that index. 
+#* Handle invalid indexes using try and except.
+
+# numbers=[0,1,2,3,4,5,6,7,8,9]
+# index=int(input("enter index: "))
+# try:
+#     print(f"element at {index} is : ",numbers[index])
+# except IndexError as e:
+#     print(e)
+
+#* Write a Python program to accept a filename from the user and display its contents. 
+#* If the file does not exist, handle the exception and display an appropriate message.
+
+# filename=input("enter file name: ")
+# try:
+#     with open (filename,"r") as f:
+#         content=f.read()
+#         print(content)
+# except FileNotFoundError as e:
+#     print(e)
+
+#* Accept marks from the user. If the marks are less than 0 or greater than 100, raise an exception using 
+#* raise. Otherwise, display whether the student has passed or failed (passing marks: 40).
+
+# marks=int(input("enter marks: "))
+# try:
+#     if marks<0 or marks>100:
+#         raise ValueError("enter marks more than 0 and less than 100")
+# except ValueError as e:
+#     print(e)
+# else:
+#     if marks>=40:
+#         print("passed")
+#     else:
+#         print("failed")
+
+# * Create a simple banking program that accepts account balance and withdrawal amount. 
+# * Raise an exception if the withdrawal amount is greater than the balance or is less than or equal to 
+# * zero.
+# * Handle the exception appropriately.
+
+# balance=int(input("enter balance:"))
+# withdrawal_amount=int(input("enter withdrawal amount: "))
+# try:
+#     if withdrawal_amount>balance or withdrawal_amount<=0:
+#         raise ValueError(" withdrawal amount should be less than balance and more than zero")
+# except ValueError as e:
+#     print(e)
+# else:
+#     balance-=withdrawal_amount
+#     print(f"withdrawal suceesful")
+#     print(f"remaining balance: {balance}")
+
+
+# ! multithreading
+
+#* Create two threads: Thread 1 prints numbers from 1 to 10, while Thread 2 prints numbers from 11 to 20. 
+#* Use join() to ensure both threads complete their execution before the main program prints 
+#* “All threads completed”.
+
+# import threading
+# import time
+
+
+# def print_1_10():
+#     for i in range(1,11):
+#         print(i,end=' ')
+#         time.sleep(1)
+
+# def print_11_20():
+#     for i in range(11,21):
+#         print(i,end=' ')
+#         time.sleep(1)
+
+# t1=threading.Thread(target=print_1_10)
+# t2=threading.Thread(target=print_11_20)
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+
+# print("all threads executed")
+
+
+#* Create two threads. One thread prints even numbers from 2 to 20, while the other prints odd numbers 
+#* from 1 to 19. Use join() to ensure the main thread waits for both.
+
+# import threading
+# import time
+
+# def even():
+#     for i in range(2,21):
+#         if i%2==0:
+#             print(i,end=" ")
+#             # time.sleep(1)
+
+# def odd():
+#     for i in range(1,20):
+#         if i%2!=0:
+#             print(i,end=" ")
+#             # time.sleep(1)
+
+# t1=threading.Thread(target=even)
+# t2=threading.Thread(target=odd)
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+
+# print("all threads executed")
+
+#* Create two threads to print the multiplication tables of 5 and 7 respectively. 
+#* Use sleep() to introduce a delay of 1 second between each multiplication.
+
+# import threading
+# import time
+
+# def table5():
+#     for i in range(1,11):
+#         print(f"5 * {i} = {5*i}")
+#         time.sleep(1)
+
+# def table7():
+#     for i in range(1,11):
+#         print(f"7 * {i} = {7*i}")
+#         time.sleep(1)
+
+# t1=threading.Thread(target=table5)
+# t2=threading.Thread(target=table7)
+
+# t1.start()
+# t2.start()
+
+#* Create a thread that prints numbers from 10 down to 1, pausing for 1 second after each number using 
+#* sleep(). Once the thread finishes, print “Time’s up!” from the main thread using join().
+
+# import threading
+# import time
+
+# def count_down():
+#     for i in range (10,0,-1):
+#         print(i)
+#         time.sleep(1)
+
+# t1=threading.Thread(target=count_down)
+# t1.start()
+# t1.join()
+
+# print("time's up")
+
+#* Create two threads: Thread 1 prints the names of five students, and Thread 2 prints the marks of those 
+#* five students. Use sleep() to introduce a delay between printing each item and join() to wait for both 
+#* threads.
+
+# import threading
+# import time
+
+# def students(*args):
+#     for i in args:
+#         print("student name:",i)
+#         time.sleep(1)
+
+# def marks(*args):
+#     for i in args:
+#         print("marks:",i)
+#         time.sleep(2)
+
+# t1=threading.Thread(target=students,args=("Rina","Tom","Priya","Kim","Tim"))
+# t2=threading.Thread(target=marks,args=(40,50,60,55,78))
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+
+# print("all threads executed")
+
+# ! thread lock
+
+import threading
+
+counter=0
+lock=threading.Lock()
+
+def increase_counter():
+    global counter
+    for _ in range(10):
+        with lock:
+            counter += 1
+
+t1 = threading.Thread(target=increase_counter)
+t2 = threading.Thread(target=increase_counter)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+print("Counter:", counter)
